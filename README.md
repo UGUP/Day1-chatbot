@@ -75,3 +75,31 @@ Your browser opens at `http://localhost:8501`. Ask a question!
 ## Security note
 
 Your real API key lives only in `.env`, which is listed in `.gitignore` and **never committed**. Only `.env.example` (with a placeholder) is in the repo.
+
+
+### Local environment security
+
+The `.env` file contains sensitive configuration and must never be committed.
+
+After creating `.env`, restrict its permissions on macOS/Linux:
+
+```bash
+chmod 600 .env
+ls -l .env
+```
+
+Verify that Git ignores the file:
+
+```bash
+git check-ignore -v .env
+```
+
+Verify that `.env` is not tracked:
+
+```bash
+git ls-files .env
+```
+
+The last command should return no output.
+
+Only `.env.example`, containing placeholder values, should be committed. Never put real API keys in source code or Git history.
